@@ -14,8 +14,8 @@ Note: Since the backend runs on Render's free tier, the initial API request afte
 - Watchlist & Navigation: Browse stocks and switch across Dashboard, Orders, Holdings, Positions, Funds, and Apps with client-side SPA routing rewrites.
 
 ## Screenshots
-- Dashboard View: ![Dashboard View](./screenshots/dashboard.png)
-- Portfolio Holdings View: ![Portfolio Holdings View](./screenshots/holdings.png)
+- Dashboard View: ![Dashboard View](./dashboard.png.png)
+- Portfolio Holdings View: ![Portfolio Holdings View](./holdings.png.png)
 
 ## Tech Stack
 - Frontend & Dashboard: React, React Router, Axios, Chart.js, Material UI
