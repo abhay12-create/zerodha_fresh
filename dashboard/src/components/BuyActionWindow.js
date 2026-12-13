@@ -1,10 +1,11 @@
-
 import React, { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 
 import GeneralContext from "./GeneralContext";
 import "./BuyActionWindow.css";
+
+const API_BASE_URL = "https://zerodha-fresh.onrender.com";
 
 const BuyActionWindow = ({ uid }) => {
   const { closeBuyWindow } = useContext(GeneralContext);
@@ -14,7 +15,12 @@ const BuyActionWindow = ({ uid }) => {
 
   const handleBuyClick = async () => {
     try {
-      await axios.post("http://localhost:3002/newOrder", {
+      if (stockQuantity <= 0 || stockPrice < 0) {
+        alert("Please enter valid quantity and price");
+        return;
+      }
+
+      await axios.post(`${API_BASE_URL}/newOrder`, {
         name: uid,
         qty: stockQuantity,
         price: stockPrice,
@@ -42,9 +48,7 @@ const BuyActionWindow = ({ uid }) => {
               type="number"
               min="1"
               value={stockQuantity}
-              onChange={(e) =>
-                setStockQuantity(Number(e.target.value))
-              }
+              onChange={(e) => setStockQuantity(Number(e.target.value))}
             />
           </fieldset>
 
@@ -55,9 +59,7 @@ const BuyActionWindow = ({ uid }) => {
               min="0"
               step="0.05"
               value={stockPrice}
-              onChange={(e) =>
-                setStockPrice(Number(e.target.value))
-              }
+              onChange={(e) => setStockPrice(Number(e.target.value))}
             />
           </fieldset>
         </div>
